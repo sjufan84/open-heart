@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Raleway, Playfair_Display } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
+import { ClerkAuthProvider } from "@/components/clerk-provider";
 import "./globals.css";
 
 const raleway = Raleway({
@@ -67,9 +68,11 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <ThemeProvider attribute="class">
-          {children}
-        </ThemeProvider>
+        <ClerkAuthProvider>
+          <ThemeProvider attribute="class">
+            {children}
+          </ThemeProvider>
+        </ClerkAuthProvider>
       </body>
     </html>
   );

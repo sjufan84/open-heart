@@ -4,15 +4,12 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Playfair Display for elegant headings */
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap');
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
-  --font-display: 'Playfair Display', serif;
+  --font-display: var(--font-display);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -78,7 +75,7 @@
   --muted: oklch(0.94 0.01 60 / 1);
   /* Warm gray */
   --muted-foreground: oklch(0.50 0.02 30 / 1);
-  --accent: oklch(0.55 0.12 35 / 1);
+  --accent: oklch(0.52 0.14 28 / 1);
   /* Warm burgundy */
   --accent-foreground: oklch(0.98 0.005 75 / 1);
   --destructive: oklch(0.55 0.20 25 / 1);
@@ -101,14 +98,14 @@
   --sidebar-ring: oklch(0.45 0.15 25 / 1);
 
   /* Custom Open Heart Institute variables */
-  --warmth: oklch(0.65 0.18 40 / 1);
-  /* Golden amber */
+  --warmth: oklch(0.60 0.18 30 / 1);
+  /* Warm ember */
   --warmth-foreground: oklch(0.15 0.02 25 / 1);
-  --sanctuary: oklch(0.35 0.08 25 / 1);
+  --sanctuary: oklch(0.35 0.10 25 / 1);
   /* Deep burgundy */
   --sanctuary-foreground: oklch(0.98 0.005 75 / 1);
-  --glow: oklch(0.75 0.15 55 / 0.4);
-  /* Soft golden glow */
+  --glow: oklch(0.70 0.16 30 / 0.35);
+  /* Warm ember glow */
 }
 
 /* Dark Mode - Deep Night Sanctuary */
@@ -122,44 +119,44 @@
   --card-foreground: oklch(0.92 0.01 60 / 1);
   --popover: oklch(0.20 0.025 260 / 1);
   --popover-foreground: oklch(0.92 0.01 60 / 1);
-  --primary: oklch(0.70 0.15 55 / 1);
-  /* Warm amber */
+  --primary: oklch(0.68 0.16 30 / 1);
+  /* Warm ember red */
   --primary-foreground: oklch(0.15 0.02 260 / 1);
   --secondary: oklch(0.28 0.03 260 / 1);
   /* Muted night */
-  --secondary-foreground: oklch(0.88 0.01 60 / 1);
+  --secondary-foreground: oklch(0.88 0.01 40 / 1);
   --muted: oklch(0.25 0.025 260 / 1);
-  --muted-foreground: oklch(0.65 0.02 60 / 1);
-  --accent: oklch(0.65 0.12 35 / 1);
-  /* Rose gold */
+  --muted-foreground: oklch(0.72 0.02 40 / 1);
+  --accent: oklch(0.62 0.14 28 / 1);
+  /* Deep rose */
   --accent-foreground: oklch(0.15 0.02 260 / 1);
   --destructive: oklch(0.65 0.20 25 / 1);
   --border: oklch(0.30 0.025 260 / 1);
   --input: oklch(0.30 0.025 260 / 1);
-  --ring: oklch(0.70 0.15 55 / 1);
-  --chart-1: oklch(0.70 0.15 55 / 1);
-  --chart-2: oklch(0.65 0.12 35 / 1);
-  --chart-3: oklch(0.60 0.10 45 / 1);
-  --chart-4: oklch(0.55 0.12 50 / 1);
-  --chart-5: oklch(0.50 0.10 40 / 1);
+  --ring: oklch(0.68 0.16 30 / 1);
+  --chart-1: oklch(0.68 0.16 30 / 1);
+  --chart-2: oklch(0.62 0.14 28 / 1);
+  --chart-3: oklch(0.58 0.12 35 / 1);
+  --chart-4: oklch(0.53 0.13 32 / 1);
+  --chart-5: oklch(0.48 0.11 28 / 1);
   --sidebar: oklch(0.18 0.02 260 / 1);
-  --sidebar-foreground: oklch(0.92 0.01 60 / 1);
-  --sidebar-primary: oklch(0.70 0.15 55 / 1);
+  --sidebar-foreground: oklch(0.92 0.01 40 / 1);
+  --sidebar-primary: oklch(0.68 0.16 30 / 1);
   --sidebar-primary-foreground: oklch(0.15 0.02 260 / 1);
   --sidebar-accent: oklch(0.28 0.03 260 / 1);
-  --sidebar-accent-foreground: oklch(0.88 0.01 60 / 1);
+  --sidebar-accent-foreground: oklch(0.88 0.01 40 / 1);
   --sidebar-border: oklch(0.30 0.025 260 / 1);
-  --sidebar-ring: oklch(0.70 0.15 55 / 1);
+  --sidebar-ring: oklch(0.68 0.16 30 / 1);
 
   /* Custom Open Heart Institute variables - Dark */
-  --warmth: oklch(0.75 0.16 55 / 1);
-  /* Bright amber */
+  --warmth: oklch(0.72 0.17 32 / 1);
+  /* Warm ember */
   --warmth-foreground: oklch(0.15 0.02 260 / 1);
-  --sanctuary: oklch(0.80 0.08 35 / 1);
+  --sanctuary: oklch(0.78 0.10 28 / 1);
   /* Soft rose */
   --sanctuary-foreground: oklch(0.15 0.02 260 / 1);
-  --glow: oklch(0.80 0.15 55 / 0.25);
-  /* Soft amber glow */
+  --glow: oklch(0.75 0.16 30 / 0.25);
+  /* Warm ember glow */
 }
 
 @layer base {
@@ -233,6 +230,70 @@
   }
 }
 
+@keyframes hearth-glow {
+
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: translateX(-50%) scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.06);
+  }
+}
+
+@keyframes hearth-glow-slow {
+
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: translateX(-50%) scale(1);
+  }
+
+  50% {
+    opacity: 0.8;
+    transform: translateX(-50%) scale(1.08);
+  }
+}
+
+@keyframes ember-drift {
+  0% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 0.3;
+  }
+
+  100% {
+    transform: translateY(-220px) translateX(15px) scale(0.3);
+    opacity: 0;
+  }
+}
+
+@keyframes scroll-line {
+
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scaleY(0.8);
+    transform-origin: top;
+  }
+
+  50% {
+    opacity: 0.6;
+    transform: scaleY(1.2);
+    transform-origin: top;
+  }
+}
+
 .animate-gentle-pulse {
   animation: gentle-pulse 4s ease-in-out infinite;
 }
@@ -247,6 +308,22 @@
 
 .animate-fade-in-up {
   animation: fade-in-up 0.8s ease-out forwards;
+}
+
+.animate-hearth-glow {
+  animation: hearth-glow 8s ease-in-out infinite;
+}
+
+.animate-hearth-glow-slow {
+  animation: hearth-glow-slow 12s ease-in-out infinite;
+}
+
+.animate-ember-drift {
+  animation: ember-drift 8s ease-out infinite;
+}
+
+.animate-scroll-line {
+  animation: scroll-line 3s ease-in-out infinite;
 }
 
 .animate-shimmer {
@@ -328,6 +405,12 @@
 
 .dark .glass {
   background: oklch(0 0 0 / 0.2);
+}
+
+/* Noise grain texture */
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 128px 128px;
 }
 
 /* Decorative border */
