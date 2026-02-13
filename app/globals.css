@@ -1,26 +1,351 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
+
+/* Playfair Display for elegant headings */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap');
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: 'Playfair Display', serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  /* Custom Open Heart Institute colors */
+  --color-warmth: var(--warmth);
+  --color-warmth-foreground: var(--warmth-foreground);
+  --color-sanctuary: var(--sanctuary);
+  --color-sanctuary-foreground: var(--sanctuary-foreground);
+  --color-glow: var(--glow);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Light Mode - Warm Sanctuary Palette */
+:root {
+  --background: oklch(0.98 0.005 75 / 1);
+  /* Warm cream */
+  --foreground: oklch(0.25 0.02 25 / 1);
+  /* Deep warm brown */
+  --card: oklch(1 0.002 75 / 1);
+  /* Pure warm white */
+  --card-foreground: oklch(0.25 0.02 25 / 1);
+  --popover: oklch(1 0.002 75 / 1);
+  --popover-foreground: oklch(0.25 0.02 25 / 1);
+  --primary: oklch(0.45 0.15 25 / 1);
+  /* Terracotta */
+  --primary-foreground: oklch(0.98 0.005 75 / 1);
+  --secondary: oklch(0.92 0.02 50 / 1);
+  /* Soft sand */
+  --secondary-foreground: oklch(0.30 0.02 25 / 1);
+  --muted: oklch(0.94 0.01 60 / 1);
+  /* Warm gray */
+  --muted-foreground: oklch(0.50 0.02 30 / 1);
+  --accent: oklch(0.55 0.12 35 / 1);
+  /* Warm burgundy */
+  --accent-foreground: oklch(0.98 0.005 75 / 1);
+  --destructive: oklch(0.55 0.20 25 / 1);
+  --border: oklch(0.88 0.02 50 / 1);
+  --input: oklch(0.88 0.02 50 / 1);
+  --ring: oklch(0.45 0.15 25 / 1);
+  --chart-1: oklch(0.55 0.12 35 / 1);
+  --chart-2: oklch(0.60 0.10 50 / 1);
+  --chart-3: oklch(0.50 0.15 25 / 1);
+  --chart-4: oklch(0.45 0.12 40 / 1);
+  --chart-5: oklch(0.40 0.10 30 / 1);
+  --radius: 0.75rem;
+  --sidebar: oklch(0.96 0.01 60 / 1);
+  --sidebar-foreground: oklch(0.25 0.02 25 / 1);
+  --sidebar-primary: oklch(0.45 0.15 25 / 1);
+  --sidebar-primary-foreground: oklch(0.98 0.005 75 / 1);
+  --sidebar-accent: oklch(0.92 0.02 50 / 1);
+  --sidebar-accent-foreground: oklch(0.30 0.02 25 / 1);
+  --sidebar-border: oklch(0.88 0.02 50 / 1);
+  --sidebar-ring: oklch(0.45 0.15 25 / 1);
+
+  /* Custom Open Heart Institute variables */
+  --warmth: oklch(0.65 0.18 40 / 1);
+  /* Golden amber */
+  --warmth-foreground: oklch(0.15 0.02 25 / 1);
+  --sanctuary: oklch(0.35 0.08 25 / 1);
+  /* Deep burgundy */
+  --sanctuary-foreground: oklch(0.98 0.005 75 / 1);
+  --glow: oklch(0.75 0.15 55 / 0.4);
+  /* Soft golden glow */
+}
+
+/* Dark Mode - Deep Night Sanctuary */
+.dark {
+  --background: oklch(0.15 0.02 260 / 1);
+  /* Deep navy night */
+  --foreground: oklch(0.92 0.01 60 / 1);
+  /* Warm moonlight */
+  --card: oklch(0.20 0.025 260 / 1);
+  /* Soft night blue */
+  --card-foreground: oklch(0.92 0.01 60 / 1);
+  --popover: oklch(0.20 0.025 260 / 1);
+  --popover-foreground: oklch(0.92 0.01 60 / 1);
+  --primary: oklch(0.70 0.15 55 / 1);
+  /* Warm amber */
+  --primary-foreground: oklch(0.15 0.02 260 / 1);
+  --secondary: oklch(0.28 0.03 260 / 1);
+  /* Muted night */
+  --secondary-foreground: oklch(0.88 0.01 60 / 1);
+  --muted: oklch(0.25 0.025 260 / 1);
+  --muted-foreground: oklch(0.65 0.02 60 / 1);
+  --accent: oklch(0.65 0.12 35 / 1);
+  /* Rose gold */
+  --accent-foreground: oklch(0.15 0.02 260 / 1);
+  --destructive: oklch(0.65 0.20 25 / 1);
+  --border: oklch(0.30 0.025 260 / 1);
+  --input: oklch(0.30 0.025 260 / 1);
+  --ring: oklch(0.70 0.15 55 / 1);
+  --chart-1: oklch(0.70 0.15 55 / 1);
+  --chart-2: oklch(0.65 0.12 35 / 1);
+  --chart-3: oklch(0.60 0.10 45 / 1);
+  --chart-4: oklch(0.55 0.12 50 / 1);
+  --chart-5: oklch(0.50 0.10 40 / 1);
+  --sidebar: oklch(0.18 0.02 260 / 1);
+  --sidebar-foreground: oklch(0.92 0.01 60 / 1);
+  --sidebar-primary: oklch(0.70 0.15 55 / 1);
+  --sidebar-primary-foreground: oklch(0.15 0.02 260 / 1);
+  --sidebar-accent: oklch(0.28 0.03 260 / 1);
+  --sidebar-accent-foreground: oklch(0.88 0.01 60 / 1);
+  --sidebar-border: oklch(0.30 0.025 260 / 1);
+  --sidebar-ring: oklch(0.70 0.15 55 / 1);
+
+  /* Custom Open Heart Institute variables - Dark */
+  --warmth: oklch(0.75 0.16 55 / 1);
+  /* Bright amber */
+  --warmth-foreground: oklch(0.15 0.02 260 / 1);
+  --sanctuary: oklch(0.80 0.08 35 / 1);
+  /* Soft rose */
+  --sanctuary-foreground: oklch(0.15 0.02 260 / 1);
+  --glow: oklch(0.80 0.15 55 / 0.25);
+  /* Soft amber glow */
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Custom animations for Open Heart Institute */
+@keyframes gentle-pulse {
+
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes glow-pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px var(--glow), 0 0 40px var(--glow);
+  }
+
+  50% {
+    box-shadow: 0 0 30px var(--glow), 0 0 60px var(--glow);
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-gentle-pulse {
+  animation: gentle-pulse 4s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s ease-out forwards;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg,
+      transparent 0%,
+      oklch(1 0 0 / 0.1) 50%,
+      transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+/* Staggered animation delays */
+.delay-100 {
+  animation-delay: 100ms;
+}
+
+.delay-200 {
+  animation-delay: 200ms;
+}
+
+.delay-300 {
+  animation-delay: 300ms;
+}
+
+.delay-400 {
+  animation-delay: 400ms;
+}
+
+.delay-500 {
+  animation-delay: 500ms;
+}
+
+.delay-600 {
+  animation-delay: 600ms;
+}
+
+.delay-700 {
+  animation-delay: 700ms;
+}
+
+.delay-800 {
+  animation-delay: 800ms;
+}
+
+/* Typography utilities */
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Gradient text effect */
+.text-gradient {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Warm overlay for images */
+.warm-overlay {
+  position: relative;
+}
+
+.warm-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg,
+      oklch(0.65 0.18 40 / 0.1),
+      oklch(0.55 0.12 35 / 0.1));
+  pointer-events: none;
+}
+
+/* Glass effect for cards */
+.glass {
+  background: oklch(1 0 0 / 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.dark .glass {
+  background: oklch(0 0 0 / 0.2);
+}
+
+/* Decorative border */
+.decorative-border {
+  position: relative;
+}
+
+.decorative-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
 }
